@@ -3,12 +3,6 @@
 CPU, GPU and memory on Droppy's shelf, each with a graph of the last five
 minutes, and the apps behind each number one click away.
 
-## Vitals on the Droppy shelf
-
-The CPU tile opens a taller breakdown with a five-minute graph, per-core load, and the apps using the most CPU.
-
-![Vitals CPU breakdown in the Droppy shelf, showing the five-minute CPU graph, per-core load, and apps using CPU](docs/screenshots/vitals-cpu-breakdown.png)
-
 ## What it shows
 
 - **Overview.** Three tiles: CPU load, GPU utilisation and memory used, each
