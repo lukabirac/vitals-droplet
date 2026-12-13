@@ -3,6 +3,16 @@
 CPU, GPU and memory on Droppy's shelf, each with a graph of the last five
 minutes, and the apps behind each number one click away.
 
+## Vitals on the Droppy shelf
+
+Captured directly in Droppy. The overview shows all three metrics; each tile opens its own full five-minute graph and per-app breakdown.
+
+![Vitals overview with separate CPU, GPU, and memory graphs](docs/screenshots/vitals-droppy-overview.png)
+
+| CPU | GPU | Memory |
+| --- | --- | --- |
+| [![CPU history, per-core load, and apps using CPU](docs/screenshots/vitals-droppy-cpu.png)](docs/screenshots/vitals-droppy-cpu.png) | [![GPU history, renderer and tiler load, and apps using GPU](docs/screenshots/vitals-droppy-gpu.png)](docs/screenshots/vitals-droppy-gpu.png) | [![Memory history, memory pressure, and memory by app](docs/screenshots/vitals-droppy-memory.png)](docs/screenshots/vitals-droppy-memory.png) |
+
 ## What it shows
 
 - **Overview.** Three tiles: CPU load, GPU utilisation and memory used, each
