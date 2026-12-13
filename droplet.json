@@ -1,0 +1,40 @@
+{
+  "id": "vitals",
+  "name": "Vitals",
+  "version": "1.1.0",
+  "summary": "CPU, GPU and memory graphs with a per-app breakdown",
+  "description": "Vitals puts your Mac's CPU, GPU and memory on the shelf, each with a graph of the last five minutes. Sampling runs in the background from the moment Droppy starts, and the history is saved between launches, so every graph is already full when you open the shelf.\n\nClick a graph to see what is behind it: the apps using the CPU or GPU right now, or the apps holding the most memory, along with per-core load, GPU renderer and tiler load, memory pressure, compressed memory, cached files and swap.",
+  "category": "System",
+  "kit": {
+    "abi": 1,
+    "minAPI": "1.23.0"
+  },
+  "minAppVersion": "15.3.0",
+  "capabilities": [],
+  "surfaces": [
+    "shelf-widget"
+  ],
+  "icon": "Vitals.icon",
+  "creator": {
+    "name": "Luka Birac",
+    "kind": "community",
+    "avatar": "Creator.png"
+  },
+  "source": {
+    "repository": "https://github.com/lukabirac/vitals-droplet",
+    "license": "MIT"
+  },
+  "screenshots": [],
+  "keywords": [
+    "cpu",
+    "gpu",
+    "memory",
+    "ram",
+    "system",
+    "stats",
+    "activity monitor",
+    "usage",
+    "swap",
+    "pressure"
+  ]
+}
