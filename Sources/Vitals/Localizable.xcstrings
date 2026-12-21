@@ -1,7 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-
+    "Open Vitals" : {
+      "comment" : "Title of the keyboard shortcut that opens the Vitals shelf overview."
+    }
   },
   "version" : "1.0"
 }

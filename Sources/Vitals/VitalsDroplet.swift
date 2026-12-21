@@ -24,7 +24,11 @@ public final class VitalsDroplet: NSObject, ObservableObject, Droplet {
     /// droplet.json. The loader refuses the bundle if the three disagree.
     public nonisolated static let id: DropletID = "vitals"
 
+    private static let widgetID: ShelfWidgetID = "vitals"
+    private static let openShortcutID = "open-vitals"
+
     private var host: DropletHost?
+    private var registeredOpenShortcut = false
     let monitor = VitalsMonitor()
 
     /// The metric whose breakdown is open, or nil for the overview. Lives on
@@ -37,13 +41,33 @@ public final class VitalsDroplet: NSObject, ObservableObject, Droplet {
         // Sampling starts now, not when the shelf opens, so every graph is
         // already full the first time anyone looks.
         monitor.start(containerDirectory: host.environment.containerDirectory)
+        if host.isGranted(.globalShortcuts), host.isGranted(.shelfWrite) {
+            host.shortcuts.register(
+                id: Self.openShortcutID,
+                title: String(dropletLocalized: "Open Vitals"),
+                defaultShortcut: nil
+            ) { [weak self] in
+                self?.openFromShortcut()
+            }
+            registeredOpenShortcut = true
+        }
         host.log.info("Vitals activated")
     }
 
     public func deactivate() {
+        if registeredOpenShortcut {
+            host?.shortcuts.unregister(id: Self.openShortcutID)
+            registeredOpenShortcut = false
+        }
         monitor.stop()
         selection = nil
         host = nil
+    }
+
+    private func openFromShortcut() {
+        guard let host, host.isGranted(.globalShortcuts), host.isGranted(.shelfWrite) else { return }
+        guard host.shelf.open(revealing: Self.widgetID) else { return }
+        select(nil)
     }
 
     func select(_ metric: VitalsMetric?) {
@@ -58,7 +82,7 @@ extension VitalsDroplet: ShelfWidgetCompositionProviding {
     public var widgetDescriptors: [ShelfWidgetDescriptor] {
         [
             ShelfWidgetDescriptor(
-                id: "vitals",
+                id: Self.widgetID,
                 title: "Vitals",
                 systemImage: "waveform.path.ecg",
                 layoutTraits: ShelfWidgetLayoutTraits(

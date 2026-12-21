@@ -26,6 +26,10 @@ Captured directly in Droppy. The overview shows all three metrics; each tile ope
 - **In a row.** Beside other widgets, Vitals shows three lines with a small
   graph each; click one for its top three apps.
 
+## Keyboard shortcut
+
+In **Droppy → Settings → Shortcuts**, search for **Open Vitals** and assign a key combination. It opens the Vitals overview on the shelf. No keys are bound by default.
+
 ## How the graphs stay full
 
 Vitals samples every two seconds from the moment Droppy starts, not when the
@@ -41,7 +45,7 @@ without privileges and are left out of the CPU and memory lists.
 
 ## Install in Droppy
 
-1. Download [Vitals.droplet.zip](https://github.com/lukabirac/vitals-droplet/releases/download/v1.1.0/Vitals.droplet.zip) and unzip it.
+1. Download [Vitals.droplet.zip](https://github.com/lukabirac/vitals-droplet/releases/download/v1.2.0/Vitals.droplet.zip) and unzip it.
 2. In Droppy, open **Settings → Store → Local Droplets** and drop in **Vitals.droplet**.
 3. Approve the local build when Droppy prompts, then add Vitals to your shelf.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.2.0] - 2026-12-21
+
+- Added an optional, rebindable Open Vitals shortcut that shows the overview on the Droppy shelf.
+
 ## [1.1.0] - 2026-11-17
 
 - Added Quit and Restart buttons to each row of the breakdown's app list, shown on hover. Apps are asked to quit the normal way; a bare process is stopped only after a confirmation.
